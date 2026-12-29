@@ -1,175 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="copc" viewBox="0 0 64 64" role="img" aria-labelledby="copc-title copc-desc">
-  <title id="copc-title">COPC Converter</title>
-  <desc id="copc-desc">Two waves of raw points stream from the cloud on the left through the arrow into the Cloud Optimized Point Cloud cube on the right, which compresses and pulses through its octree levels.</desc>
-  <style>
-    @media (prefers-reduced-motion: no-preference) {
-      .copc .m { animation: 6.8s cubic-bezier(.42, 0, .2, 1) infinite both; }
-
-      /* Source cloud dims gently as each wave leaves, then restores */
-      .copc .w1 { animation-name: copc-w1; }
-      @keyframes copc-w1 {
-        0%, 13%, 82%, 100% { opacity: 1; }
-        18%, 72% { opacity: .42; }
-      }
-      .copc .w2 { animation-name: copc-w2; }
-      @keyframes copc-w2 {
-        0%, 27%, 86%, 100% { opacity: 1; }
-        32%, 76% { opacity: .42; }
-      }
-
-      /* Arrow nudges right for each streaming wave */
-      .copc .arrow { animation-name: copc-arrow; transform-origin: 27px 32px; }
-      @keyframes copc-arrow {
-        0%, 14%, 29%, 48%, 100% { transform: none; }
-        21%, 36% { transform: translateX(1.6px); }
-      }
-
-      /* Outer cube absorbs the stream, compresses, and snaps back */
-      .copc .cube-outer { animation-name: copc-outer; transform-origin: 44.5px 31px; }
-      @keyframes copc-outer {
-        0%, 14%, 86%, 100% { transform: none; }
-        46% { transform: scale(1.06); }
-        53%, 57% { transform: scale(.93); }
-        63% { transform: scale(1.02); }
-        70%, 85% { transform: none; }
-      }
-
-      /* Outer wireframe pulse */
-      .copc .cube-ring { animation-name: copc-ring; transform-origin: 44.5px 31px; }
-      @keyframes copc-ring {
-        0%, 66% { opacity: 0; transform: scale(1); }
-        69% { opacity: .75; transform: scale(1.01); }
-        82%, 100% { opacity: 0; transform: scale(1.24); }
-      }
-
-      /* Inner octree cube pulses as hierarchy levels lock in */
-      .copc .cube-inner { animation-name: copc-inner; transform-origin: 44.5px 31px; }
-      @keyframes copc-inner {
-        0%, 14%, 86%, 100% { transform: none; }
-        49% { transform: scale(.88); }
-        57% { transform: scale(1.1); }
-        65% { transform: scale(.97); }
-        72%, 85% { transform: none; }
-      }
-
-      /* Root node dot pops in sync */
-      .copc .cube-core { animation-name: copc-core; transform-origin: 44.5px 31px; }
-      @keyframes copc-core {
-        0%, 14%, 86%, 100% { transform: none; }
-        52% { transform: scale(1.45); }
-        61% { transform: scale(.92); }
-        68%, 85% { transform: none; }
-      }
-
-      /* Wave 1 streaming particles: (cx, cy) -> arrow (27, 32) -> cube center (44.5, 31) */
-      .copc .p0 { animation-name: copc-p0; transform-origin: 11.5px 17.5px; }
-      @keyframes copc-p0 {
-        0%, 14% { opacity: 0; fill: #b6c0cb; transform: none; }
-        16% { opacity: 1; fill: #b6c0cb; transform: none; }
-        25% { opacity: 1; fill: #e06a75; transform: translate(15.5px, 14.5px) scale(.85); }
-        34% { opacity: 1; fill: #fa1228; transform: translate(33px, 13.5px) scale(.55); }
-        37%, 100% { opacity: 0; fill: #fa1228; transform: translate(33px, 13.5px) scale(.2); }
-      }
-      .copc .p1 { animation-name: copc-p1; transform-origin: 20.5px 14px; }
-      @keyframes copc-p1 {
-        0%, 17% { opacity: 0; fill: #b6c0cb; transform: none; }
-        19% { opacity: 1; fill: #b6c0cb; transform: none; }
-        28% { opacity: 1; fill: #e06a75; transform: translate(6.5px, 18px) scale(.85); }
-        37% { opacity: 1; fill: #fa1228; transform: translate(24px, 17px) scale(.55); }
-        40%, 100% { opacity: 0; fill: #fa1228; transform: translate(24px, 17px) scale(.2); }
-      }
-      .copc .p2 { animation-name: copc-p2; transform-origin: 8px 28.5px; }
-      @keyframes copc-p2 {
-        0%, 20% { opacity: 0; fill: #b6c0cb; transform: none; }
-        22% { opacity: 1; fill: #b6c0cb; transform: none; }
-        31% { opacity: 1; fill: #e06a75; transform: translate(19px, 3.5px) scale(.85); }
-        40% { opacity: 1; fill: #fa1228; transform: translate(36.5px, 2.5px) scale(.55); }
-        43%, 100% { opacity: 0; fill: #fa1228; transform: translate(36.5px, 2.5px) scale(.2); }
-      }
-      .copc .p3 { animation-name: copc-p3; transform-origin: 17px 27px; }
-      @keyframes copc-p3 {
-        0%, 23% { opacity: 0; fill: #b6c0cb; transform: none; }
-        25% { opacity: 1; fill: #b6c0cb; transform: none; }
-        34% { opacity: 1; fill: #e06a75; transform: translate(10px, 5px) scale(.85); }
-        43% { opacity: 1; fill: #fa1228; transform: translate(27.5px, 4px) scale(.55); }
-        46%, 100% { opacity: 0; fill: #fa1228; transform: translate(27.5px, 4px) scale(.2); }
-      }
-
-      /* Wave 2 streaming particles */
-      .copc .p4 { animation-name: copc-p4; transform-origin: 11.5px 39.5px; }
-      @keyframes copc-p4 {
-        0%, 28% { opacity: 0; fill: #b6c0cb; transform: none; }
-        30% { opacity: 1; fill: #b6c0cb; transform: none; }
-        39% { opacity: 1; fill: #e06a75; transform: translate(15.5px, -7.5px) scale(.85); }
-        47% { opacity: 1; fill: #fa1228; transform: translate(33px, -8.5px) scale(.55); }
-        50%, 100% { opacity: 0; fill: #fa1228; transform: translate(33px, -8.5px) scale(.2); }
-      }
-      .copc .p5 { animation-name: copc-p5; transform-origin: 21px 38px; }
-      @keyframes copc-p5 {
-        0%, 31% { opacity: 0; fill: #b6c0cb; transform: none; }
-        33% { opacity: 1; fill: #b6c0cb; transform: none; }
-        42% { opacity: 1; fill: #e06a75; transform: translate(6px, -6px) scale(.85); }
-        50% { opacity: 1; fill: #fa1228; transform: translate(23.5px, -7px) scale(.55); }
-        53%, 100% { opacity: 0; fill: #fa1228; transform: translate(23.5px, -7px) scale(.2); }
-      }
-      .copc .p6 { animation-name: copc-p6; transform-origin: 8.5px 49.5px; }
-      @keyframes copc-p6 {
-        0%, 34% { opacity: 0; fill: #b6c0cb; transform: none; }
-        36% { opacity: 1; fill: #b6c0cb; transform: none; }
-        44% { opacity: 1; fill: #e06a75; transform: translate(18.5px, -17.5px) scale(.85); }
-        52% { opacity: 1; fill: #fa1228; transform: translate(36px, -18.5px) scale(.55); }
-        55%, 100% { opacity: 0; fill: #fa1228; transform: translate(36px, -18.5px) scale(.2); }
-      }
-      .copc .p7 { animation-name: copc-p7; transform-origin: 18px 49px; }
-      @keyframes copc-p7 {
-        0%, 37% { opacity: 0; fill: #b6c0cb; transform: none; }
-        39% { opacity: 1; fill: #b6c0cb; transform: none; }
-        47% { opacity: 1; fill: #e06a75; transform: translate(9px, -17px) scale(.85); }
-        54% { opacity: 1; fill: #fa1228; transform: translate(26.5px, -18px) scale(.55); }
-        57%, 100% { opacity: 0; fill: #fa1228; transform: translate(26.5px, -18px) scale(.2); }
-      }
-    }
-  </style>
-
-  <!-- Source point cloud -->
-  <g fill="#b6c0cb">
-    <g class="m w1">
-      <circle cx="11.5" cy="17.5" r="3.2"/>
-      <circle cx="20.5" cy="14" r="2.5" fill-opacity="0.58"/>
-      <circle cx="8" cy="28.5" r="2.6" fill-opacity="0.65"/>
-      <circle cx="17" cy="27" r="3.5"/>
-    </g>
-    <g class="m w2">
-      <circle cx="11.5" cy="39.5" r="3.3" fill-opacity="0.86"/>
-      <circle cx="21" cy="38" r="2.5" fill-opacity="0.58"/>
-      <circle cx="8.5" cy="49.5" r="2.4" fill-opacity="0.52"/>
-      <circle cx="18" cy="49" r="3.1"/>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="COPC Converter"><title>COPC Converter</title><desc>Incoming points are grouped by location. The cube separates into eight octree cells, then closes into the indexed COPC file.</desc>
+<style>@media (prefers-reduced-motion:no-preference){
+.d28x84{animation:d28x84 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x84{0%,20%{fill:#b6c0cb}26%,67%{fill:#fa1228}74%,100%{fill:#b6c0cb}}
+.d28x85{animation:d28x85 7.2s cubic-bezier(.42,0,.58,1) infinite both;transform-origin:11.5px 17.5px;}@keyframes d28x85{0%,15%{transform:translate(0px,0px) scale(1)}23%{transform:translate(15.5px,14.5px) scale(0.57)}32%,60%{transform:translate(34px,6.5px) scale(0.52)}63%,100%{transform:translate(0px,0px) scale(1)}}
+.d28x86{animation:d28x86 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x86{0%,30%,84%,100%{opacity:1}34%,73%{opacity:0}}
+.d28x87{animation:d28x87 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x87{0%,56%,79%,100%{opacity:0}62%,73%{opacity:1}}
+.d28x88{animation:d28x88 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x88{0%,57%,79%,100%{opacity:1}62%,73%{opacity:0}}
+.d28x89{animation:d28x89 7.2s ease-in-out infinite both;transform-origin:0px 0px;}@keyframes d28x89{0%,53%{transform:translate(45.5px,24px) scale(0.79)}63%,71%{transform:translate(33px,12.5px) scale(0.83)}83%,100%{transform:translate(44.5px,25px) scale(0.62)}}
+.d28x90{animation:d28x90 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x90{0%,28%,84%,100%{opacity:0}34%,77%{opacity:1}}
+.d28x91{animation:d28x91 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x91{0%,23.1%{fill:#b6c0cb}29.1%,67%{fill:#fa1228}74%,100%{fill:#b6c0cb}}
+.d28x92{animation:d28x92 7.2s cubic-bezier(.42,0,.58,1) infinite both;transform-origin:20.5px 14px;}@keyframes d28x92{0%,18.1%{transform:translate(0px,0px) scale(1)}26.1%{transform:translate(6.5px,18px) scale(0.57)}35.1%,60%{transform:translate(31px,13.5px) scale(0.52)}63%,100%{transform:translate(0px,0px) scale(1)}}
+.d28x93{animation:d28x93 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x93{0%,33.1%,85.25%,100%{opacity:1}37.1%,74.25%{opacity:0}}
+.d28x94{animation:d28x94 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x94{0%,56%,79%,100%{opacity:0}62%,73%{opacity:1}}
+.d28x95{animation:d28x95 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x95{0%,57%,79%,100%{opacity:1}62%,73%{opacity:0}}
+.d28x96{animation:d28x96 7.2s ease-in-out infinite both;transform-origin:0px 0px;}@keyframes d28x96{0%,53%{transform:translate(51.5px,27.5px) scale(0.79)}63%,71%{transform:translate(45px,19.2px) scale(0.83)}83%,100%{transform:translate(49.5px,28px) scale(0.62)}}
+.d28x97{animation:d28x97 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x97{0%,31.1%,84%,100%{opacity:0}37.1%,77%{opacity:1}}
+.d28x98{animation:d28x98 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x98{0%,29.3%{fill:#b6c0cb}35.3%,67%{fill:#fa1228}74%,100%{fill:#b6c0cb}}
+.d28x99{animation:d28x99 7.2s cubic-bezier(.42,0,.58,1) infinite both;transform-origin:8px 28.5px;}@keyframes d28x99{0%,24.3%{transform:translate(0px,0px) scale(1)}32.3%{transform:translate(19px,3.5px) scale(0.57)}41.3%,60%{transform:translate(31.5px,-1px) scale(0.52)}63%,100%{transform:translate(0px,0px) scale(1)}}
+.d28x100{animation:d28x100 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x100{0%,39.3%,87.75%,100%{opacity:1}43.3%,76.75%{opacity:0}}
+.d28x101{animation:d28x101 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x101{0%,56%,79%,100%{opacity:0}62%,73%{opacity:1}}
+.d28x102{animation:d28x102 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x102{0%,57%,79%,100%{opacity:1}62%,73%{opacity:0}}
+.d28x103{animation:d28x103 7.2s ease-in-out infinite both;transform-origin:0px 0px;}@keyframes d28x103{0%,53%{transform:translate(39.5px,27.5px) scale(0.79)}63%,71%{transform:translate(21px,19.2px) scale(0.83)}83%,100%{transform:translate(39.5px,28px) scale(0.62)}}
+.d28x104{animation:d28x104 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x104{0%,37.3%,84%,100%{opacity:0}43.3%,77%{opacity:1}}
+.d28x105{animation:d28x105 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x105{0%,26.2%{fill:#b6c0cb}32.2%,67%{fill:#fa1228}74%,100%{fill:#b6c0cb}}
+.d28x106{animation:d28x106 7.2s cubic-bezier(.42,0,.58,1) infinite both;transform-origin:17px 27px;}@keyframes d28x106{0%,21.2%{transform:translate(0px,0px) scale(1)}29.2%{transform:translate(10px,5px) scale(0.57)}38.2%,60%{transform:translate(26.15px,4px) scale(0.52)}63%,100%{transform:translate(0px,0px) scale(1)}}
+.d28x107{animation:d28x107 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x107{0%,36.2%,86.5%,100%{opacity:1}40.2%,75.5%{opacity:0}}
+.d28x108{animation:d28x108 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x108{0%,56%,79%,100%{opacity:0}62%,73%{opacity:1}}
+.d28x109{animation:d28x109 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x109{0%,57%,79%,100%{opacity:1}62%,73%{opacity:0}}
+.d28x110{animation:d28x110 7.2s ease-in-out infinite both;transform-origin:0px 0px;}@keyframes d28x110{0%,53%{transform:translate(43.15px,31px) scale(0.79)}63%,71%{transform:translate(33px,25.9px) scale(0.83)}83%,100%{transform:translate(44.5px,31px) scale(0.62)}}
+.d28x111{animation:d28x111 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x111{0%,34.2%,84%,100%{opacity:0}40.2%,77%{opacity:1}}
+.d28x112{animation:d28x112 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x112{0%,35.5%{fill:#b6c0cb}41.5%,67%{fill:#fa1228}74%,100%{fill:#b6c0cb}}
+.d28x113{animation:d28x113 7.2s cubic-bezier(.42,0,.58,1) infinite both;transform-origin:11.5px 39.5px;}@keyframes d28x113{0%,30.5%{transform:translate(0px,0px) scale(1)}38.5%{transform:translate(15.5px,-7.5px) scale(0.57)}47.5%,60%{transform:translate(36.35px,-8.5px) scale(0.52)}63%,100%{transform:translate(0px,0px) scale(1)}}
+.d28x114{animation:d28x114 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x114{0%,45.5%,90.25%,100%{opacity:1}49.5%,79.25%{opacity:0}}
+.d28x115{animation:d28x115 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x115{0%,56%,79%,100%{opacity:0}62%,73%{opacity:1}}
+.d28x116{animation:d28x116 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x116{0%,57%,79%,100%{opacity:1}62%,73%{opacity:0}}
+.d28x117{animation:d28x117 7.2s ease-in-out infinite both;transform-origin:0px 0px;}@keyframes d28x117{0%,53%{transform:translate(47.85px,31px) scale(0.79)}63%,71%{transform:translate(33px,38.1px) scale(0.83)}83%,100%{transform:translate(44.5px,31px) scale(0.62)}}
+.d28x118{animation:d28x118 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x118{0%,43.5%,84%,100%{opacity:0}49.5%,77%{opacity:1}}
+.d28x119{animation:d28x119 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x119{0%,32.4%{fill:#b6c0cb}38.4%,67%{fill:#fa1228}74%,100%{fill:#b6c0cb}}
+.d28x120{animation:d28x120 7.2s cubic-bezier(.42,0,.58,1) infinite both;transform-origin:21px 38px;}@keyframes d28x120{0%,27.4%{transform:translate(0px,0px) scale(1)}35.4%{transform:translate(6px,-6px) scale(0.57)}44.4%,60%{transform:translate(30.5px,-3.5px) scale(0.52)}63%,100%{transform:translate(0px,0px) scale(1)}}
+.d28x121{animation:d28x121 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x121{0%,42.4%,89%,100%{opacity:1}46.4%,78%{opacity:0}}
+.d28x122{animation:d28x122 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x122{0%,56%,79%,100%{opacity:0}62%,73%{opacity:1}}
+.d28x123{animation:d28x123 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x123{0%,57%,79%,100%{opacity:1}62%,73%{opacity:0}}
+.d28x124{animation:d28x124 7.2s ease-in-out infinite both;transform-origin:0px 0px;}@keyframes d28x124{0%,53%{transform:translate(51.5px,34.5px) scale(0.79)}63%,71%{transform:translate(45px,44.8px) scale(0.83)}83%,100%{transform:translate(49.5px,34px) scale(0.62)}}
+.d28x125{animation:d28x125 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x125{0%,40.4%,84%,100%{opacity:0}46.4%,77%{opacity:1}}
+.d28x126{animation:d28x126 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x126{0%,41.7%{fill:#b6c0cb}47.7%,67%{fill:#fa1228}74%,100%{fill:#b6c0cb}}
+.d28x127{animation:d28x127 7.2s cubic-bezier(.42,0,.58,1) infinite both;transform-origin:8.5px 49.5px;}@keyframes d28x127{0%,36.7%{transform:translate(0px,0px) scale(1)}44.7%{transform:translate(18.5px,-17.5px) scale(0.57)}53.7%,60%{transform:translate(31px,-15px) scale(0.52)}63%,100%{transform:translate(0px,0px) scale(1)}}
+.d28x128{animation:d28x128 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x128{0%,51.7%,92.75%,100%{opacity:1}55.7%,81.75%{opacity:0}}
+.d28x129{animation:d28x129 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x129{0%,56%,79%,100%{opacity:0}62%,73%{opacity:1}}
+.d28x130{animation:d28x130 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x130{0%,57%,79%,100%{opacity:1}62%,73%{opacity:0}}
+.d28x131{animation:d28x131 7.2s ease-in-out infinite both;transform-origin:0px 0px;}@keyframes d28x131{0%,53%{transform:translate(39.5px,34.5px) scale(0.79)}63%,71%{transform:translate(21px,44.8px) scale(0.83)}83%,100%{transform:translate(39.5px,34px) scale(0.62)}}
+.d28x132{animation:d28x132 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x132{0%,49.7%,84%,100%{opacity:0}55.7%,77%{opacity:1}}
+.d28x133{animation:d28x133 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x133{0%,38.6%{fill:#b6c0cb}44.6%,67%{fill:#fa1228}74%,100%{fill:#b6c0cb}}
+.d28x134{animation:d28x134 7.2s cubic-bezier(.42,0,.58,1) infinite both;transform-origin:18px 49px;}@keyframes d28x134{0%,33.6%{transform:translate(0px,0px) scale(1)}41.6%{transform:translate(9px,-17px) scale(0.57)}50.6%,60%{transform:translate(27.5px,-11px) scale(0.52)}63%,100%{transform:translate(0px,0px) scale(1)}}
+.d28x135{animation:d28x135 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x135{0%,48.6%,91.5%,100%{opacity:1}52.6%,80.5%{opacity:0}}
+.d28x136{animation:d28x136 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x136{0%,56%,79%,100%{opacity:0}62%,73%{opacity:1}}
+.d28x137{animation:d28x137 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x137{0%,57%,79%,100%{opacity:1}62%,73%{opacity:0}}
+.d28x138{animation:d28x138 7.2s ease-in-out infinite both;transform-origin:0px 0px;}@keyframes d28x138{0%,53%{transform:translate(45.5px,38px) scale(0.79)}63%,71%{transform:translate(33px,51.5px) scale(0.83)}83%,100%{transform:translate(44.5px,37px) scale(0.62)}}
+.d28x139{animation:d28x139 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x139{0%,46.6%,84%,100%{opacity:0}52.6%,77%{opacity:1}}
+.d28x140{animation:d28x140 7.2s ease-in-out infinite both;transform-origin:44.5px 31px;}@keyframes d28x140{0%,9%{transform:translate(0px,0px) scale(1)}19%,52%{transform:translate(1px,0px) scale(0.93)}63%,71%{transform:translate(-11.5px,1px) scale(1.8)}83%,100%{transform:translate(0px,0px) scale(1)}}
+.d28x141{animation:d28x141 7.2s ease-in-out infinite both;transform-origin:44.5px 31px;}@keyframes d28x141{0%,9%{transform:translate(0px,0px) scale(1)}20%,70%{transform:translate(0px,0px) scale(0.2)}84%{transform:translate(0px,0px) scale(1.08)}89%,100%{transform:translate(0px,0px) scale(1)}}
+.d28x142{animation:d28x142 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x142{0%,9%,84%,100%{opacity:1}20%,52%{opacity:0.42}59%,74%{opacity:0}}
+.d28x143{animation:d28x143 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x143{0%,10%,84%,100%{opacity:1}19%,76%{opacity:0}}
+.d28x144{animation:d28x144 7.2s ease-in-out infinite both;transform-origin:32px 32px;}@keyframes d28x144{0%,12%,84%,100%{opacity:1}21%,48%{opacity:0.23}55%,75%{opacity:0}}
+ .live2{display:inline;animation:pcLive2 7.2s steps(1,end) infinite both}.still2{animation:pcStill2 7.2s steps(1,end) infinite both}
+@keyframes pcLive2{0%,96%,100%{visibility:hidden}6%{visibility:visible}}
+@keyframes pcStill2{0%,96%,100%{visibility:visible}6%{visibility:hidden}}}
+</style>
+<g class="live2" display="none"><g class="d28x142"><g class="d28x140"><polygon points="44.5,17 56.5,24 56.5,38 44.5,45 32.5,38 32.5,24" fill="#fa1228" fill-opacity="0.16" stroke="#fa1228" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M32.5 24 L44.5 31 L56.5 24 M44.5 31 V45" fill="none" stroke="#fa1228" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+  </g></g><g class="d28x143"><g class="d28x141"><polygon points="44.5,24 50.5,27.5 50.5,34.5 44.5,38 38.5,34.5 38.5,27.5" fill="#fa1228"/>
+  <circle cx="44.5" cy="31" r="2.1" fill="#ffffff"/></g></g><g class="d28x144"><path d="M24 32 H29.5 M26.7 28.4 L30.3 32 L26.7 35.6" fill="none" stroke="#fa1228" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g><g class="d28x86"><g class="d28x85"><circle cx="11.5" cy="17.5" r="3.2" class="d28x84" opacity="1"/></g></g><g class="d28x93"><g class="d28x92"><circle cx="20.5" cy="14" r="2.5" class="d28x91" opacity="0.58"/></g></g><g class="d28x100"><g class="d28x99"><circle cx="8" cy="28.5" r="2.6" class="d28x98" opacity="0.65"/></g></g><g class="d28x107"><g class="d28x106"><circle cx="17" cy="27" r="3.5" class="d28x105" opacity="1"/></g></g><g class="d28x114"><g class="d28x113"><circle cx="11.5" cy="39.5" r="3.3" class="d28x112" opacity="0.86"/></g></g><g class="d28x121"><g class="d28x120"><circle cx="21" cy="38" r="2.5" class="d28x119" opacity="0.58"/></g></g><g class="d28x128"><g class="d28x127"><circle cx="8.5" cy="49.5" r="2.4" class="d28x126" opacity="0.52"/></g></g><g class="d28x135"><g class="d28x134"><circle cx="18" cy="49" r="3.1" class="d28x133" opacity="1"/></g></g><g class="d28x90"><g class="d28x89"><g class="d28x87"><path d="M0 -6.25 5.4 -3.12V3.12L0 6.25 -5.4 3.12V-3.12Z" stroke="#fa1228" stroke-width="1.45" stroke-linejoin="round" fill="#fa1228" fill-opacity=".14"/><path d="M-5.4 -3.12 0 0 5.4 -3.12M0 0V6.25" fill="none" stroke="#fa1228" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" /><circle cx="0" cy="0" r="1.55" fill="#fa1228" opacity="1"/></g><g class="d28x88"><circle cx="0" cy="0" r="2.3" fill="#fa1228" opacity="1"/></g></g></g><g class="d28x97"><g class="d28x96"><g class="d28x94"><path d="M0 -6.25 5.4 -3.12V3.12L0 6.25 -5.4 3.12V-3.12Z" stroke="#fa1228" stroke-width="1.45" stroke-linejoin="round" fill="#fa1228" fill-opacity=".14"/><path d="M-5.4 -3.12 0 0 5.4 -3.12M0 0V6.25" fill="none" stroke="#fa1228" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" /><circle cx="0" cy="0" r="1.55" fill="#fa1228" opacity="1"/></g><g class="d28x95"><circle cx="0" cy="0" r="2.3" fill="#fa1228" opacity="1"/></g></g></g><g class="d28x104"><g class="d28x103"><g class="d28x101"><path d="M0 -6.25 5.4 -3.12V3.12L0 6.25 -5.4 3.12V-3.12Z" stroke="#fa1228" stroke-width="1.45" stroke-linejoin="round" fill="#fa1228" fill-opacity=".14"/><path d="M-5.4 -3.12 0 0 5.4 -3.12M0 0V6.25" fill="none" stroke="#fa1228" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" /><circle cx="0" cy="0" r="1.55" fill="#fa1228" opacity="1"/></g><g class="d28x102"><circle cx="0" cy="0" r="2.3" fill="#fa1228" opacity="1"/></g></g></g><g class="d28x111"><g class="d28x110"><g class="d28x108"><path d="M0 -6.25 5.4 -3.12V3.12L0 6.25 -5.4 3.12V-3.12Z" stroke="#fa1228" stroke-width="1.45" stroke-linejoin="round" fill="#fa1228" fill-opacity=".14"/><path d="M-5.4 -3.12 0 0 5.4 -3.12M0 0V6.25" fill="none" stroke="#fa1228" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" /><circle cx="0" cy="0" r="1.55" fill="#fa1228" opacity="1"/></g><g class="d28x109"><circle cx="0" cy="0" r="2.3" fill="#fa1228" opacity="1"/></g></g></g><g class="d28x118"><g class="d28x117"><g class="d28x115"><path d="M0 -6.25 5.4 -3.12V3.12L0 6.25 -5.4 3.12V-3.12Z" stroke="#fa1228" stroke-width="1.45" stroke-linejoin="round" fill="#fa1228" fill-opacity=".14"/><path d="M-5.4 -3.12 0 0 5.4 -3.12M0 0V6.25" fill="none" stroke="#fa1228" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" /><circle cx="0" cy="0" r="1.55" fill="#fa1228" opacity="1"/></g><g class="d28x116"><circle cx="0" cy="0" r="2.3" fill="#fa1228" opacity="1"/></g></g></g><g class="d28x125"><g class="d28x124"><g class="d28x122"><path d="M0 -6.25 5.4 -3.12V3.12L0 6.25 -5.4 3.12V-3.12Z" stroke="#fa1228" stroke-width="1.45" stroke-linejoin="round" fill="#fa1228" fill-opacity=".14"/><path d="M-5.4 -3.12 0 0 5.4 -3.12M0 0V6.25" fill="none" stroke="#fa1228" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" /><circle cx="0" cy="0" r="1.55" fill="#fa1228" opacity="1"/></g><g class="d28x123"><circle cx="0" cy="0" r="2.3" fill="#fa1228" opacity="1"/></g></g></g><g class="d28x132"><g class="d28x131"><g class="d28x129"><path d="M0 -6.25 5.4 -3.12V3.12L0 6.25 -5.4 3.12V-3.12Z" stroke="#fa1228" stroke-width="1.45" stroke-linejoin="round" fill="#fa1228" fill-opacity=".14"/><path d="M-5.4 -3.12 0 0 5.4 -3.12M0 0V6.25" fill="none" stroke="#fa1228" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" /><circle cx="0" cy="0" r="1.55" fill="#fa1228" opacity="1"/></g><g class="d28x130"><circle cx="0" cy="0" r="2.3" fill="#fa1228" opacity="1"/></g></g></g><g class="d28x139"><g class="d28x138"><g class="d28x136"><path d="M0 -6.25 5.4 -3.12V3.12L0 6.25 -5.4 3.12V-3.12Z" stroke="#fa1228" stroke-width="1.45" stroke-linejoin="round" fill="#fa1228" fill-opacity=".14"/><path d="M-5.4 -3.12 0 0 5.4 -3.12M0 0V6.25" fill="none" stroke="#fa1228" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" /><circle cx="0" cy="0" r="1.55" fill="#fa1228" opacity="1"/></g><g class="d28x137"><circle cx="0" cy="0" r="2.3" fill="#fa1228" opacity="1"/></g></g></g></g>
+<g class="still2"><g fill="#b6c0cb">
+    <circle cx="11.5" cy="17.5" r="3.2"/>
+    <circle cx="20.5" cy="14" r="2.5" fill-opacity="0.58"/>
+    <circle cx="8" cy="28.5" r="2.6" fill-opacity="0.65"/>
+    <circle cx="17" cy="27" r="3.5"/>
+    <circle cx="11.5" cy="39.5" r="3.3" fill-opacity="0.86"/>
+    <circle cx="21" cy="38" r="2.5" fill-opacity="0.58"/>
+    <circle cx="8.5" cy="49.5" r="2.4" fill-opacity="0.52"/>
+    <circle cx="18" cy="49" r="3.1"/>
   </g>
-
-  <!-- Arrow -->
-  <path class="m arrow" d="M24 32 H29.5 M26.7 28.4 L30.3 32 L26.7 35.6" fill="none" stroke="#fa1228" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <!-- Expanding LOD pulse ring behind cube -->
-  <polygon class="m cube-ring" opacity="0" points="44.5,17 56.5,24 56.5,38 44.5,45 32.5,38 32.5,24" fill="none" stroke="#fa1228" stroke-width="2" stroke-linejoin="round"/>
-
-  <!-- Streaming particles (cloned so source dots remain in place) -->
-  <g>
-    <circle class="m p0" opacity="0" cx="11.5" cy="17.5" r="2.8"/>
-    <circle class="m p1" opacity="0" cx="20.5" cy="14" r="2.4"/>
-    <circle class="m p2" opacity="0" cx="8" cy="28.5" r="2.5"/>
-    <circle class="m p3" opacity="0" cx="17" cy="27" r="3"/>
-    <circle class="m p4" opacity="0" cx="11.5" cy="39.5" r="2.9"/>
-    <circle class="m p5" opacity="0" cx="21" cy="38" r="2.4"/>
-    <circle class="m p6" opacity="0" cx="8.5" cy="49.5" r="2.3"/>
-    <circle class="m p7" opacity="0" cx="18" cy="49" r="2.7"/>
-  </g>
-
-  <!-- COPC octree cube -->
-  <g class="m cube-outer">
-    <polygon points="44.5,17 56.5,24 56.5,38 44.5,45 32.5,38 32.5,24" fill="#fa1228" fill-opacity="0.16" stroke="#fa1228" stroke-width="3.6" stroke-linejoin="round"/>
-    <path d="M32.5 24 L44.5 31 L56.5 24 M44.5 31 V45" fill="none" stroke="#fa1228" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
-    <polygon class="m cube-inner" points="44.5,24 50.5,27.5 50.5,34.5 44.5,38 38.5,34.5 38.5,27.5" fill="#fa1228"/>
-    <circle class="m cube-core" cx="44.5" cy="31" r="2.1" fill="#ffffff"/>
-  </g>
-</svg>
+  <path d="M24 32 H29.5 M26.7 28.4 L30.3 32 L26.7 35.6" fill="none" stroke="#fa1228" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="44.5,17 56.5,24 56.5,38 44.5,45 32.5,38 32.5,24" fill="#fa1228" fill-opacity="0.16" stroke="#fa1228" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M32.5 24 L44.5 31 L56.5 24 M44.5 31 V45" fill="none" stroke="#fa1228" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="44.5,24 50.5,27.5 50.5,34.5 44.5,38 38.5,34.5 38.5,27.5" fill="#fa1228"/>
+  <circle cx="44.5" cy="31" r="2.1" fill="#ffffff"/></g></svg>
