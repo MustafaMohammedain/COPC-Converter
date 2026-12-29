@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="icon.svg" width="84" height="84" alt="COPC Converter logo">
+  <img src="icon-animated.svg" width="92" height="92" alt="COPC Converter logo">
 </p>
 
 <h1 align="center">COPC Converter</h1>
